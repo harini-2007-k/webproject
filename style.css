@@ -1,0 +1,271 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle, #101d3a, #02030d);
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+header {
+    text-align: center;
+    padding: 25px 10px;
+}
+
+header h1 {
+    font-size: 32px;
+    color: #ffd166;
+}
+
+header p {
+    margin-top: 10px;
+    color: #b8c7e0;
+}
+
+.solar-container {
+    width: 100%;
+    height: 650px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.sun {
+    position: absolute;
+    width: 65px;
+    height: 65px;
+    background: radial-gradient(circle, #fff6a5, #ff9800, #ff4500);
+    border-radius: 50%;
+    box-shadow: 0 0 30px #ff9800, 0 0 70px #ff6500;
+    z-index: 2;
+}
+
+.orbit {
+    position: absolute;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 50%;
+    animation: rotate linear infinite;
+}
+
+.planet {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+    transition: 0.3s;
+}
+
+.planet:hover {
+    filter: brightness(1.5);
+    box-shadow: 0 0 20px white;
+}
+
+.mercury-orbit {
+    width: 120px;
+    height: 120px;
+    animation-duration: 5s;
+}
+
+.mercury {
+    width: 12px;
+    height: 12px;
+    background: #aaa;
+}
+
+.venus-orbit {
+    width: 180px;
+    height: 180px;
+    animation-duration: 8s;
+}
+
+.venus {
+    width: 20px;
+    height: 20px;
+    background: #e6b566;
+}
+
+.earth-orbit {
+    width: 250px;
+    height: 250px;
+    animation-duration: 12s;
+}
+
+.earth {
+    width: 22px;
+    height: 22px;
+    background: #2589ff;
+    box-shadow: inset -5px -3px 5px #174d24;
+}
+
+.mars-orbit {
+    width: 320px;
+    height: 320px;
+    animation-duration: 16s;
+}
+
+.mars {
+    width: 17px;
+    height: 17px;
+    background: #e85b38;
+}
+
+.jupiter-orbit {
+    width: 410px;
+    height: 410px;
+    animation-duration: 22s;
+}
+
+.jupiter {
+    width: 42px;
+    height: 42px;
+    background: #d6a477;
+}
+
+.saturn-orbit {
+    width: 500px;
+    height: 500px;
+    animation-duration: 28s;
+}
+
+.saturn {
+    width: 35px;
+    height: 35px;
+    background: #e3c58b;
+}
+
+.saturn::after {
+    content: "";
+    position: absolute;
+    width: 55px;
+    height: 12px;
+    border: 3px solid #c9a66b;
+    border-radius: 50%;
+    top: 10px;
+    left: -10px;
+    transform: rotate(-20deg);
+}
+
+.uranus-orbit {
+    width: 580px;
+    height: 580px;
+    animation-duration: 35s;
+}
+
+.uranus {
+    width: 25px;
+    height: 25px;
+    background: #80d9df;
+}
+
+.neptune-orbit {
+    width: 650px;
+    height: 650px;
+    animation-duration: 42s;
+}
+
+.neptune {
+    width: 24px;
+    height: 24px;
+    background: #315bdb;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.controls {
+    text-align: center;
+    padding: 20px;
+}
+
+button {
+    padding: 10px 22px;
+    margin: 8px;
+    border: none;
+    border-radius: 20px;
+    background: #ffb703;
+    color: #111;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #fff;
+}
+
+input[type="range"] {
+    accent-color: #ffb703;
+    margin: 10px;
+}
+
+.info-section {
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 25px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 15px;
+    text-align: center;
+}
+
+.info-section h2 {
+    color: #ffd166;
+    margin-bottom: 15px;
+}
+
+.info-section p {
+    line-height: 1.7;
+    color: #d8e1f0;
+}
+
+.planet-details {
+    margin-top: 15px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #9baac4;
+}
+
+@media (max-width: 700px) {
+
+    .solar-container {
+        height: 430px;
+        transform: scale(0.65);
+        transform-origin: center center;
+        margin: -70px 0;
+        width: 100%;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    .info-section {
+        margin: 15px;
+    }
+
+    .planet-details {
+        grid-template-columns: 1fr;
+    }
+}
